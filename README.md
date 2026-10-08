@@ -18,7 +18,7 @@ Desenvolvido em **NestJS** com tipagem estrita em TypeScript, utilizando **Prism
 
   ---
   ```
-  ### 2. 💻 Frontend (`/frontend`)
+ ## 2. 💻 Frontend (`/frontend`)
 
 Desenvolvido em **Next.js** (utilizando o App Router), estilizado com **Tailwind CSS** e preparado para consumo de formulários e iconografia moderna.
 
