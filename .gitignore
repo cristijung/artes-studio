@@ -45,3 +45,7 @@ backend/prisma/*.db-journal
 # Sistema Operacional
 .DS_Store
 Thumbs.db
+
+# Miscellaneous
+*.pem
+AGENTS.md
