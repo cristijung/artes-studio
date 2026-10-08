@@ -15,3 +15,23 @@ Desenvolvido em **NestJS** com tipagem estrita em TypeScript, utilizando **Prism
   cd backend
   npm install @prisma/client
   npm install -D prisma
+
+  ---
+  ### 💻 Frontend (`/frontend`)
+
+Desenvolvido em **Next.js** (utilizando o App Router), estilizado com **Tailwind CSS** e preparado para consumo de formulários e iconografia moderna.
+
+* **Framework:** Next.js, React, React DOM
+* **Estilização:** Tailwind CSS, PostCSS, Autoprefixer
+* **Ícones:**
+  * `lucide-react` (Ícones modernos e minimalistas)
+  * `react-icons` (Biblioteca abrangente de ícones)
+* **Formulários e Validação:**
+  * `react-hook-form` (Gerenciamento de estado de formulários)
+  * `zod` (Validação de schemas e tipos)
+  * `@hookform/resolvers` (Integração do Zod com o React Hook Form)
+* **Comandos de Instalação:**
+  ```bash
+  cd frontend
+  npm install lucide-react react-icons react-hook-form zod @hookform/resolvers
+  ```
