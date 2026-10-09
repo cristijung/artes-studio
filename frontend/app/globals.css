@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
+  /* Tema Claro (Light Mode) por defeito */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #5C1313; /* Texto principal em Bordô elegante */
+  
+  /* Cores Semióticas e da Marca ArteStudio */
+  --color-brand-teal: #135C5C;    
+  --color-brand-ocre: #C99C55;    
+  --color-brand-bordo: #5C1313;   
+  --color-brand-amarelo: #FDC500; 
+  --color-brand-vermelho: #E74C3C;
+  
+  --color-muted: #757575;         
+  --color-card-bg: #F9F9F9;       
+  --color-border: #E0E0E0;        
+}
+
+/* Tema Escuro baseado na preferência do sistema ou classe .dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;
+    --foreground: #E0E0E0; 
+    
+    --color-brand-teal: #1A7F7F;    
+    --color-brand-ocre: #DDAA5E;    
+    --color-brand-bordo: #8B2525;   
+    --color-brand-amarelo: #FFD000; 
+    --color-brand-vermelho: #FF5A45;
+    
+    --color-muted: #A0A0A0;         
+    --color-card-bg: #1E1E1E;       
+    --color-border: #2C2C2C;        
+  }
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #E0E0E0; 
+  
+  --color-brand-teal: #1A7F7F;    
+  --color-brand-ocre: #DDAA5E;    
+  --color-brand-bordo: #8B2525;   
+  --color-brand-amarelo: #FFD000; 
+  --color-brand-vermelho: #FF5A45;
+  
+  --color-muted: #A0A0A0;         
+  --color-card-bg: #1E1E1E;       
+  --color-border: #2C2C2C;        
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  
+  --color-brand-teal: var(--color-brand-teal);
+  --color-brand-ocre: var(--color-brand-ocre);
+  --color-brand-bordo: var(--color-brand-bordo);
+  --color-brand-amarelo: var(--color-brand-amarelo);
+  --color-brand-vermelho: var(--color-brand-vermelho);
+  
+  --color-muted: var(--color-muted);
+  --color-card-bg: var(--color-card-bg);
+  --color-border: var(--color-border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
