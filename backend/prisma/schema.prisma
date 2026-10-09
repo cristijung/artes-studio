@@ -8,13 +8,14 @@ generator client {
 }
 
 model User {
-  id          String       @id @default(uuid())
-  email       String       @unique
-  name        String
-  role        Role         @default(ALUNO)
-  enrollments Enrollment[]
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id              String       @id @default(uuid())
+  email           String       @unique
+  name            String
+  role            Role         @default(ALUNO)
+  enrollments     Enrollment[]
+  teachingCourses Course[]     @relation("CourseTeacher")
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   @@index([email])
   @@map("users")
@@ -22,9 +23,11 @@ model User {
 
 model Course {
   id          String       @id @default(uuid())
-  title       String       // Ex: Pintura em Óleo, Piano Clássico, Teatro
+  title       String       // ex: Pintura em Óleo, Piano Clássico, Teatro ...
   description String?
   price       Decimal
+  teacherId   String?      // ID opcional do professor responsável
+  teacher     User?        @relation("CourseTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
   enrollments Enrollment[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
