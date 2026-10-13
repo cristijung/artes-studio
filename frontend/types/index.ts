@@ -27,3 +27,18 @@ export interface Teacher {
   avatarUrl?: string | null;
   createdAt: string;
 }
+
+export interface ClassItem {
+  id: string;
+  startDate: string;
+  endDate: string;
+  schedule: string;
+  capacity: number;
+  courseId: string;
+  course?: {
+    id: string;
+    title: string;
+    price: number | string;
+  } | null;
+  createdAt: string;
+}

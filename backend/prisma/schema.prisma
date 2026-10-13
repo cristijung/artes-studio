@@ -8,15 +8,15 @@ generator client {
 }
 
 model User {
-  id              String       @id @default(uuid())
-  email           String       @unique
-  name            String
-  role            Role         @default(ALUNO)
+  id            String       @id @default(uuid())
+  email         String       @unique
+  name          String
+  role          Role         @default(ALUNO)
   
   // Novos campos opcionais específicos para professores/instrutores
-  bio             String?      // Mini biografia do professor
-  specialty       String?      // Especialidade / Área de atuação
-  avatarUrl       String?      // URL da foto de perfil
+  bio           String?      // Mini biografia do professor
+  specialty     String?      // Especialidade / Área de atuação
+  avatarUrl     String?      // URL da foto de perfil
 
   enrollments     Enrollment[]
   teachingCourses Course[]     @relation("CourseTeacher")
@@ -35,10 +35,25 @@ model Course {
   teacherId   String?      // ID opcional do professor responsável
   teacher     User?        @relation("CourseTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
   enrollments Enrollment[]
+  classes     ClassItem[]  @relation("CourseClasses")
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
   @@map("courses")
+}
+
+model ClassItem {
+  id        String   @id @default(uuid())
+  startDate DateTime
+  endDate   DateTime
+  schedule  String
+  capacity  Int      @default(15)
+  courseId  String
+  course    Course   @relation("CourseClasses", fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("classes")
 }
 
 model Enrollment {
