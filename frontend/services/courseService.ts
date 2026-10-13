@@ -13,7 +13,7 @@ export const courseService = {
   },
 
   // cria uma nova oficina
-  async createCourse(data: { title: string; description?: string; price: number; teacherId?: string }): Promise<Course> {
+  async createCourse(data: {title: string; description?: string | null; price: number; teacherId?: string | null}): Promise<Course> {
     return apiFetch<Course>('/courses', {
       method: 'POST',
       body: JSON.stringify(data),

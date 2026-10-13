@@ -1,16 +1,29 @@
 export interface Teacher {
   id: string;
   name: string;
-  email: string;
-  role: string;
+  email: string;  
 }
 
 export interface Course {
   id: string;
   title: string;
-  description?: string;
+  description?: string | null;
   price: number | string;
-  teacherId?: string;
-  teacher?: Teacher;
+  teacherId?: string | null;
+  teacher?: {
+    id: string;
+    name: string;
+  } | null;
+  createdAt: string;
+}
+
+export interface Teacher {
+  id: string;
+  name: string;
+  email: string;
+  role?: 'ALUNO' | 'PROFESSOR' | 'ADMIN';
+  bio?: string | null;
+  specialty?: string | null;
+  avatarUrl?: string | null;
   createdAt: string;
 }

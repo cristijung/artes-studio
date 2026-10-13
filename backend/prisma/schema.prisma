@@ -12,6 +12,12 @@ model User {
   email           String       @unique
   name            String
   role            Role         @default(ALUNO)
+  
+  // Novos campos opcionais específicos para professores/instrutores
+  bio             String?      // Mini biografia do professor
+  specialty       String?      // Especialidade / Área de atuação
+  avatarUrl       String?      // URL da foto de perfil
+
   enrollments     Enrollment[]
   teachingCourses Course[]     @relation("CourseTeacher")
   createdAt       DateTime     @default(now())
