@@ -9,6 +9,7 @@ export async function CoursesList() {
 
   try {
     courses = await courseService.getAllCourses();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
     errorMsg = 'Não foi possível conectar ao servidor NestJS na porta 3000. Verifique se o backend está em execução.';
   }

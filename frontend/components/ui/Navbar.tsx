@@ -10,15 +10,18 @@ export function Navbar() {
     if (typeof window === "undefined") return false;
     return (
       document.documentElement.classList.contains("dark") ||
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
     );
   });
 
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");
+      localStorage.theme = "dark";
     } else {
       document.documentElement.classList.remove("dark");
+      localStorage.theme = "light";
     }
   }, [isDark]);
 
@@ -27,7 +30,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md transition-colors duration-200">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* logo e marca */}
         <Link href="/" className="flex items-center gap-3 group">
@@ -36,6 +39,7 @@ export function Navbar() {
               src="/logo.png"
               alt="ArteStudio Logo"
               fill
+              sizes="48px"
               className="object-cover group-hover:scale-105 transition-transform duration-200"
             />
           </div>
@@ -68,7 +72,7 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* CTA) */}
+        {/* CTA */}
         <div className="flex items-center gap-4">
           <button
             onClick={toggleTheme}

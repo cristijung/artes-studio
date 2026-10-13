@@ -33,10 +33,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         <footer className="border-t border-border py-6 text-center text-sm text-muted">
-          <p>
-            © {new Date().getFullYear()} ArteStudio. Todos os direitos
-            reservados.
-          </p>
+          <p>© 2026 ArteStudio. Todos os direitos reservados.</p>
         </footer>
       </body>
     </html>

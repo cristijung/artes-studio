@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { CoursesService } from './courses.service.js';
 
 @Controller('courses')
@@ -10,8 +10,13 @@ export class CoursesController {
     return this.coursesService.findAll();
   }
 
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.coursesService.findOne(id);
+  }
+
   @Post()
-  create(@Body() body: { title: string; description: string; price: number; duration: string }) {
+  create(@Body() body: { title: string; description?: string; price: number; teacherId?: string }) {
     return this.coursesService.create(body);
   }
 }
