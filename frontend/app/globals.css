@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  /* Tema Claro (Light Mode) por defeito */
+  /* light Mode */
   --background: #ffffff;
-  --foreground: #5C1313; /* Texto principal em Bordô elegante */
+  --foreground: #5C1313;
   
-  /* Cores Semióticas e da Marca ArteStudio */
   --color-brand-teal: #135C5C;    
   --color-brand-ocre: #C99C55;    
   --color-brand-bordo: #5C1313;   
@@ -17,24 +16,7 @@
   --color-border: #E0E0E0;        
 }
 
-/* Tema Escuro baseado na preferência do sistema ou classe .dark */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121212;
-    --foreground: #E0E0E0; 
-    
-    --color-brand-teal: #1A7F7F;    
-    --color-brand-ocre: #DDAA5E;    
-    --color-brand-bordo: #8B2525;   
-    --color-brand-amarelo: #FFD000; 
-    --color-brand-vermelho: #FF5A45;
-    
-    --color-muted: #A0A0A0;         
-    --color-card-bg: #1E1E1E;       
-    --color-border: #2C2C2C;        
-  }
-}
-
+/* força o tema escuro quando a classe .dark estiver presente no html */
 .dark {
   --background: #121212;
   --foreground: #E0E0E0; 
