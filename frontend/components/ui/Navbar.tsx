@@ -1,23 +1,24 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import Link from "next/link";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { Sun, Moon } from "lucide-react";
 
 export function Navbar() {
-  // inicializa o estado de forma segura e síncrona sem precisar de useEffect para o valor inicial
   const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return document.documentElement.classList.contains('dark') ||
-      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (typeof window === "undefined") return false;
+    return (
+      document.documentElement.classList.contains("dark") ||
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+    );
   });
 
   useEffect(() => {
     if (isDark) {
-      document.documentElement.classList.add('dark');
+      document.documentElement.classList.add("dark");
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove("dark");
     }
   }, [isDark]);
 
@@ -28,14 +29,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        
-        {/* logo e nome da marca */}
+        {/* logo e marca */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-12 h-12 overflow-hidden rounded-full border border-brand-ocre shadow-sm">
-            <Image 
-              src="/logo.png" 
-              alt="ArteStudio Logo" 
-              fill 
+            <Image
+              src="/logo.png"
+              alt="ArteStudio Logo"
+              fill
               className="object-cover group-hover:scale-105 transition-transform duration-200"
             />
           </div>
@@ -54,37 +54,47 @@ export function Navbar() {
           <Link href="/" className="hover:text-brand-teal transition-colors">
             Início
           </Link>
-          <Link href="/courses" className="hover:text-brand-teal transition-colors">
-            Oficinas
+          <Link
+            href="/courses"
+            className="hover:text-brand-teal transition-colors"
+          >
+            Cursos & Oficinas
           </Link>
-          <Link href="/admin" className="hover:text-brand-teal transition-colors">
+          <Link
+            href="/admin"
+            className="hover:text-brand-teal transition-colors"
+          >
             Área Restrita
           </Link>
         </nav>
 
-        {/* CTA */}
+        {/* CTA) */}
         <div className="flex items-center gap-4">
-          
           <button
             onClick={toggleTheme}
             aria-label="Alternar entre tema claro e escuro"
             className="p-2.5 rounded-lg border border-border bg-card-bg text-foreground hover:border-brand-teal transition-all shadow-sm cursor-pointer"
           >
             {isDark ? (
-              <Sun size={20} className="text-brand-amarelo transition-transform hover:rotate-45" />
+              <Sun
+                size={20}
+                className="text-brand-amarelo transition-transform hover:rotate-45"
+              />
             ) : (
-              <Moon size={20} className="text-brand-teal transition-transform hover:-rotate-12" />
+              <Moon
+                size={20}
+                className="text-brand-teal transition-transform hover:-rotate-12"
+              />
             )}
           </button>
 
-          <Link 
-            href="/courses" 
+          <Link
+            href="/courses"
             className="bg-brand-teal hover:bg-brand-teal/90 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-sm transition-all hidden sm:inline-block"
           >
             Explorar Oficinas
           </Link>
         </div>
-
       </div>
     </header>
   );
